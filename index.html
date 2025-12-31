@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Planetary Workings</title>
+
+<style>
+body {
+  background:#0b0d0c;
+  color:#e6e2d6;
+  font-family: Georgia, serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+  text-align:center;
+}
+.container {
+  width:420px;
+  padding:20px 24px;
+  opacity:0;
+  animation:fadeIn 1.2s ease forwards;
+}
+@keyframes fadeIn { to { opacity:1; } }
+.section {
+  font-size:0.82em;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  opacity:0.6;
+  margin-bottom:6px;
+}
+.text {
+  font-size:0.9em;
+  opacity:0.8;
+  line-height:1.6;
+  white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="section">Best Workings</div>
+  <div class="text" id="work"></div>
+  <br>
+  <div class="section">Correspondences</div>
+  <div class="text" id="corr"></div>
+</div>
+
+<script>
+const TZ = "Australia/Brisbane";
+
+const DATA = {
+  Sunday:{ work:"Blessings, confidence work, creativity, gratitude.",
+           corr:"Colors: gold, yellow\nHerbs: calendula, bay\nCrystals: citrine, sunstone" },
+  Monday:{ work:"Divination, cleansing, dreamwork, self care.",
+           corr:"Colors: white, silver\nHerbs: chamomile, jasmine\nCrystals: moonstone, selenite" },
+  Tuesday:{ work:"Protection, banishing, boundary setting.",
+           corr:"Colors: red, rust\nHerbs: ginger, nettle\nCrystals: carnelian, hematite" },
+  Wednesday:{ work:"Spell writing, communication, study.",
+           corr:"Colors: yellow, green\nHerbs: rosemary, peppermint\nCrystals: fluorite, clear quartz" },
+  Thursday:{ work:"Abundance, expansion, long term goals.",
+           corr:"Colors: blue, purple\nHerbs: basil, sage\nCrystals: lapis, amethyst" },
+  Friday:{ work:"Love work, harmony, creativity.",
+           corr:"Colors: green, pink\nHerbs: rose, vanilla\nCrystals: rose quartz, emerald" },
+  Saturday:{ work:"Clearing, protection wards, shadow work.",
+           corr:"Colors: black, grey\nHerbs: patchouli, cypress\nCrystals: smoky quartz, obsidian" }
+};
+
+function weekdayTZ() {
+  return new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long" }).format(new Date());
+}
+
+const day = weekdayTZ();
+document.getElementById("work").innerText = DATA[day].work;
+document.getElementById("corr").innerText = DATA[day].corr;
+</script>
+</body>
+</html>
